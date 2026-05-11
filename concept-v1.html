@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velluto Catering — Ekskluzywny catering premium</title>
+
+<!-- Fonts: Cormorant Garamond (display) + Inter (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;1,14..32,400&display=swap" rel="stylesheet">
+
+<style>
+/* ── Design Tokens ── */
+:root {
+  --cream:        #FDFAF6;
+  --surface:      #FFFFFF;
+  --gold:         #B8934B;
+  --gold-light:   #D4AF6D;
+  --gold-pale:    rgba(184, 147, 75, 0.10);
+  --gold-subtle:  rgba(184, 147, 75, 0.06);
+  --ink:          #2C2416;
+  --ink-soft:     #5C5040;
+  --ink-muted:    #8A7E6E;
+  --rule:         rgba(184, 147, 75, 0.25);
+  --shadow-card:  0 1px 3px rgba(44, 36, 22, 0.06), 0 4px 24px rgba(44, 36, 22, 0.04);
+  --shadow-hover: 0 2px 6px rgba(44, 36, 22, 0.08), 0 8px 40px rgba(44, 36, 22, 0.06);
+  --radius:       2px;
+  --radius-card:  1px;
+  --transition:   320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Inter', -apple-system, system-ui, sans-serif;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+img { display: block; max-width: 100%; }
+
+/* ── Typography ── */
+h1, h2, h3, .serif {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+/* ── Container ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+.container-narrow { max-width: 780px; }
+
+/* ── Navigation ── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(253, 250, 246, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: var(--gold);
+  color: #FFF !important;
+  padding: 0.55rem 1.4rem !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase;
+  transition: background var(--transition);
+}
+.nav-cta:hover { background: var(--gold-light); }
+.nav-cta::after { display: none !important; }
+
+/* Mobile nav toggle */
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav-toggle span { display: block; width: 24px; height: 1.5px; background: var(--ink); margin: 6px 0; transition: var(--transition); }
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(44, 36, 22, 0.55) 0%,
+    rgba(44, 36, 22, 0.20) 40%,
+    rgba(44, 36, 22, 0.05) 70%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  padding: 6rem 2rem;
+}
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #FFF;
+  margin-bottom: 1.5rem;
+}
+.hero h1 em { font-style: italic; color: var(--gold-light); }
+.hero p {
+  font-size: 1.125rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.6;
+  max-width: 440px;
+  margin-bottom: 2.5rem;
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--gold);
+  color: #FFF;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1rem 2rem;
+  transition: background var(--transition);
+}
+.hero-cta:hover { background: var(--gold-light); }
+.hero-cta::after {
+  content: '→';
+  font-size: 1.1rem;
+  transition: transform var(--transition);
+}
+.hero-cta:hover::after { transform: translateX(4px); }
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: float 2.4s ease-in-out infinite;
+}
+.hero-scroll::after {
+  content: '';
+  width: 1px;
+  height: 36px;
+  background: rgba(255,255,255,0.35);
+}
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ── Section shared ── */
+section { padding: 7rem 0; }
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section-header h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.section-header .gold-rule {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.5rem auto 0;
+}
+
+/* ── Oferta ── */
+.oferta { background: var(--surface); }
+.oferta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.oferta-tile {
+  position: relative;
+  background: var(--cream);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.oferta-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.oferta-tile-image {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+.oferta-tile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.oferta-tile:hover .oferta-tile-image img { transform: scale(1.04); }
+.oferta-tile-body {
+  padding: 1.5rem 1.25rem;
+}
+.oferta-tile h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+.oferta-tile p {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.oferta-tile-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+
+/* ── O nas ── */
+.o-nas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.o-nas-image {
+  position: relative;
+}
+.o-nas-image img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.o-nas-image::after {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: -1rem;
+  bottom: -1rem;
+  border: 1px solid var(--rule);
+  z-index: -1;
+}
+.o-nas-text h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.25;
+  margin-bottom: 1.5rem;
+}
+.o-nas-text .lead {
+  font-size: 1.15rem;
+  font-style: italic;
+  font-family: var(--font-display);
+  color: var(--gold);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+.o-nas-text p {
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+.o-nas-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.o-nas-stat-number {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--gold);
+  line-height: 1;
+}
+.o-nas-stat-label {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  margin-top: 0.3rem;
+}
+
+/* ── Realizacje ── */
+.realizacje { background: var(--surface); }
+.realizacje-carousel {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 1.1fr;
+  gap: 1.5rem;
+}
+.realizacje-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.realizacje-item:nth-child(1) { grid-row: span 2; }
+.realizacje-item:last-child { grid-column: 2 / -1; }
+.realizacje-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 3/4;
+  transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.realizacje-item:hover img { transform: scale(1.04); }
+.realizacje-item:last-child img { aspect-ratio: 16/7; }
+.realizacje-label {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(253, 250, 246, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+}
+.realizacje-cta {
+  text-align: center;
+  margin-top: 3rem;
+}
+.realizacje-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--gold);
+  transition: gap var(--transition);
+}
+.realizacje-cta a:hover { gap: 0.9rem; }
+
+/* ── Formularz kontaktowy ── */
+.kontakt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.kontakt-info h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.25;
+  margin-bottom: 1.5rem;
+}
+.kontakt-info p {
+  color: var(--ink-soft);
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  max-width: 380px;
+}
+.kontakt-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.kontakt-detail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.kontakt-detail-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-pale);
+  color: var(--gold);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* Form */
+.form {
+  background: var(--surface);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-card);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.form-group { margin-bottom: 1rem; }
+.form-group.full { grid-column: 1 / -1; }
+.form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  margin-bottom: 0.4rem;
+}
+.form-label .required { color: var(--gold); }
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid rgba(44, 36, 22, 0.10);
+  padding: 0.75rem 0.9rem;
+  transition: border-color var(--transition);
+  outline: none;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--gold);
+}
+.form-textarea { min-height: 100px; resize: vertical; }
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A7E6E' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.5rem;
+}
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.form-checkbox input[type="checkbox"] {
+  accent-color: var(--gold);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+.form-checkbox a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.honeypot { position: absolute; left: -9999px; opacity: 0; }
+.form-submit {
+  width: 100%;
+  background: var(--gold);
+  color: #FFF;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  padding: 1rem;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.form-submit:hover { background: var(--gold-light); }
+.form-note {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin-top: 1rem;
+}
+
+/* ── Footer ── */
+.footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.7);
+  padding: 4rem 0 2rem;
+  font-size: 0.85rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #FFF;
+  margin-bottom: 0.75rem;
+}
+.footer-brand span { color: var(--gold-light); }
+.footer-about { color: rgba(255,255,255,0.55); line-height: 1.6; max-width: 280px; }
+.footer-col h4 {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.25rem;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 0.6rem; }
+.footer-col a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  transition: color var(--transition);
+  font-size: 0.85rem;
+}
+.footer-col a:hover { color: #FFF; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255,255,255,0.35);
+  font-size: 0.75rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .oferta-grid { grid-template-columns: repeat(2, 1fr); }
+  .o-nas-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .o-nas-image::after { display: none; }
+  .kontakt-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .realizacje-carousel {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  /* Mobile nav open state handled by JS */
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: rgba(253, 250, 246, 0.98);
+    backdrop-filter: blur(16px);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--rule);
+    gap: 1rem;
+  }
+
+  section { padding: 4rem 0; }
+  .container { padding: 0 1.25rem; }
+
+  .hero-content { padding: 4rem 1.25rem; }
+  .hero h1 { font-size: 2.2rem; }
+
+  .oferta-grid { grid-template-columns: 1fr; }
+  .o-nas-stats { grid-template-columns: 1fr; gap: 1rem; }
+
+  .realizacje-carousel {
+    grid-template-columns: 1fr;
+  }
+  .realizacje-item:nth-child(1) { grid-row: auto; }
+
+  .form { padding: 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+
+/* ── Animations ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav class="nav" role="navigation" aria-label="Nawigacja główna">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Velluto<span>.</span></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" role="menubar">
+      <li role="none"><a href="#oferta" role="menuitem">Oferta</a></li>
+      <li role="none"><a href="#o-nas" role="menuitem">O nas</a></li>
+      <li role="none"><a href="#realizacje" role="menuitem">Realizacje</a></li>
+      <li role="none"><a href="#kontakt" role="menuitem">Kontakt</a></li>
+      <li role="none"><a href="#kontakt" class="nav-cta" role="menuitem">Zapytaj o catering</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero" id="hero" role="banner">
+  <div class="hero-bg">
+    <img src="public/catering1.jpg" alt="Ekskluzywny catering — elegancko podane danie" loading="eager">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Catering premium od 2012</p>
+    <h1>
+      Smak, który<br>
+      <em>zostaje w pamięci</em>
+    </h1>
+    <p>Tworzymy kulinarne doświadczenia na wyłączność — od kameralnych przyjęć po wielkie gale. Każde danie to opowieść.</p>
+    <a href="#kontakt" class="hero-cta">Zapytaj o catering</a>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">Przewiń</div>
+</header>
+
+<main>
+
+<!-- ═══════════ OFERTA ═══════════ -->
+<section class="oferta" id="oferta" aria-labelledby="oferta-heading">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Oferta</p>
+      <h2 id="oferta-heading">Kulinaria dopasowane do okazji</h2>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="oferta-grid">
+      <!-- Tile 1: Weddings -->
+      <article class="oferta-tile fade-in">
+        <div class="oferta-tile-image">
+          <img src="public/catering3.jpg" alt="Catering weselny" loading="lazy">
+        </div>
+        <div class="oferta-tile-body">
+          <span class="oferta-tile-tag">Najczęściej wybierane</span>
+          <h3>Wesela</h3>
+          <p>Menu degustacyjne, oprawa stołów, obsługa kelnerska — wszystko, by ten dzień smakował doskonale.</p>
+        </div>
+      </article>
+
+      <!-- Tile 2: Corporate -->
+      <article class="oferta-tile fade-in">
+        <div class="oferta-tile-image">
+          <img src="public/catering4.jpg" alt="Catering na eventy firmowe" loading="lazy">
+        </div>
+        <div class="oferta-tile-body">
+          <span class="oferta-tile-tag">Biznes</span>
+          <h3>Eventy firmowe</h3>
+          <p>Bankiety, lunche, gale — catering, który podkreśla prestiż Twojej marki.</p>
+        </div>
+      </article>
+
+      <!-- Tile 3: Private -->
+      <article class="oferta-tile fade-in">
+        <div class="oferta-tile-image">
+          <img src="public/catering5.jpg" alt="Imprezy okolicznościowe" loading="lazy">
+        </div>
+        <div class="oferta-tile-body">
+          <span class="oferta-tile-tag">Prywatnie</span>
+          <h3>Imprezy prywatne</h3>
+          <p>Urodziny, rocznice, chrzciny — kameralnie i z klasą, dokładnie tak, jak sobie wymarzysz.</p>
+        </div>
+      </article>
+
+      <!-- Tile 4: Individual -->
+      <article class="oferta-tile fade-in">
+        <div class="oferta-tile-image">
+          <img src="public/catering2.jpg" alt="Catering indywidualny" loading="lazy">
+        </div>
+        <div class="oferta-tile-body">
+          <span class="oferta-tile-tag">Na co dzień</span>
+          <h3>Catering indywidualny</h3>
+          <p>Dieta pudełkowa premium, prywatne kolacje, cotygodniowe menu — luksus na talerzu, zawsze świeże.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ O NAS ═══════════ -->
+<section id="o-nas" aria-labelledby="onas-heading">
+  <div class="container">
+    <div class="o-nas-grid">
+      <div class="o-nas-image fade-in">
+        <img src="public/catering2.jpg" alt="Szef kuchni Velluto przy pracy" loading="lazy">
+      </div>
+      <div class="o-nas-text fade-in">
+        <p class="section-label">O nas</p>
+        <h2 id="onas-heading">Kuchnia to nasza pasja —<br>od ponad dekady</h2>
+        <p class="lead">
+          <!-- Client to provide actual quote/motto -->
+          „Wierzymy, że jedzenie to coś więcej niż posiłek — to doświadczenie, które łączy ludzi.”
+        </p>
+        <p>
+          <!-- Placeholder: client to provide actual "O nas" text -->
+          Velluto to zespół pasjonatów, którzy od 2012 roku tworzą kulinarne opowieści dla najbardziej wymagających. Łączymy tradycję polskiej gościnności z nowoczesnym warsztatem szefa kuchni. Każde zlecenie traktujemy indywidualnie — nie ma dwóch takich samych przyjęć, tak jak nie ma dwóch takich samych historii.
+        </p>
+        <p>
+          Nasze składniki pochodzą od sprawdzonych, lokalnych dostawców. Sezonowość i świeżość to nasze credo. Nie uznajemy kompromisów — dlatego każdy talerz, który opuszcza naszą kuchnię, przechodzi wieloetapową kontrolę jakości.
+        </p>
+        <div class="o-nas-stats">
+          <div>
+            <div class="o-nas-stat-number">12+</div>
+            <div class="o-nas-stat-label">lat doświadczenia</div>
+          </div>
+          <div>
+            <div class="o-nas-stat-number">500+</div>
+            <div class="o-nas-stat-label">zrealizowanych eventów</div>
+          </div>
+          <div>
+            <div class="o-nas-stat-number">100%</div>
+            <div class="o-nas-stat-label">zadowolonych klientów</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ REALIZACJE ═══════════ -->
+<section class="realizacje" id="realizacje" aria-labelledby="realizacje-heading">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Realizacje</p>
+      <h2 id="realizacje-heading">Zobacz nasze ostatnie wydarzenia</h2>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="realizacje-carousel">
+      <div class="realizacje-item fade-in">
+        <img src="public/catering3.jpg" alt="Realizacja — przyjęcie weselne" loading="lazy">
+        <span class="realizacje-label">Wesele · Kraków, 2025</span>
+      </div>
+      <div class="realizacje-item fade-in">
+        <img src="public/catering4.jpg" alt="Realizacja — gala firmowa" loading="lazy">
+        <span class="realizacje-label">Gala firmowa · Warszawa, 2025</span>
+      </div>
+      <div class="realizacje-item fade-in">
+        <img src="public/catering5.jpg" alt="Realizacja — przyjęcie prywatne" loading="lazy">
+        <span class="realizacje-label">Przyjęcie prywatne · Wrocław, 2025</span>
+      </div>
+    </div>
+
+    <div class="realizacje-cta">
+      <a href="#">Zobacz wszystkie realizacje →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ KONTAKT ═══════════ -->
+<section id="kontakt" aria-labelledby="kontakt-heading">
+  <div class="container">
+    <div class="kontakt-grid">
+      <div class="kontakt-info fade-in">
+        <p class="section-label">Kontakt</p>
+        <h2 id="kontakt-heading">Porozmawiajmy<br>o Twoim wydarzeniu</h2>
+        <p>Wypełnij formularz — wrócimy do Ciebie w ciągu 24 godzin z wstępną wyceną i propozycją menu dopasowaną do okazji.</p>
+        <div class="kontakt-details">
+          <div class="kontakt-detail">
+            <div class="kontakt-detail-icon">✆</div>
+            <!-- Placeholder: client to provide real phone -->
+            +48 500 000 000
+          </div>
+          <div class="kontakt-detail">
+            <div class="kontakt-detail-icon">✉</div>
+            <!-- Placeholder: client to provide real email -->
+            kontakt@velluto.pl
+          </div>
+          <div class="kontakt-detail">
+            <div class="kontakt-detail-icon">⌂</div>
+            <!-- Placeholder: client to provide real address -->
+            ul. Przykładowa 12, 00-001 Warszawa
+          </div>
+        </div>
+      </div>
+
+      <form class="form fade-in" aria-label="Formularz kontaktowy">
+        <input type="text" name="honeypot" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Imię <span class="required">*</span></label>
+            <input class="form-input" type="text" id="name" name="name" required placeholder="Twoje imię">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="surname">Nazwisko</label>
+            <input class="form-input" type="text" id="surname" name="surname" placeholder="Twoje nazwisko">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="email">Adres e-mail <span class="required">*</span></label>
+            <input class="form-input" type="email" id="email" name="email" required placeholder="email@przyklad.pl">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Telefon <span class="required">*</span></label>
+            <input class="form-input" type="tel" id="phone" name="phone" required placeholder="+48 000 000 000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="event-type">Typ wydarzenia</label>
+            <select class="form-select" id="event-type" name="event-type">
+              <option value="">— wybierz —</option>
+              <option value="wedding">Wesele</option>
+              <option value="corporate">Event firmowy</option>
+              <option value="private">Impreza prywatna</option>
+              <option value="other">Inne</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="event-date">Przybliżona data wydarzenia</label>
+            <input class="form-input" type="date" id="event-date" name="event-date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="guests">Szacowana liczba gości</label>
+          <input class="form-input" type="number" id="guests" name="guests" min="1" placeholder="np. 80">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Wiadomość dodatkowa</label>
+          <textarea class="form-textarea" id="message" name="message" placeholder="Opowiedz nam o swoim wydarzeniu — im więcej szczegółów, tym lepiej przygotujemy ofertę..."></textarea>
+        </div>
+        <label class="form-checkbox">
+          <input type="checkbox" name="consent" required>
+          <span>Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zapytania. <a href="#">Polityka prywatności</a></span>
+        </label>
+        <!-- Cloudflare Turnstile placeholder -->
+        <div style="margin: 1rem 0; padding: 1rem; background: var(--gold-subtle); text-align: center; font-size: 0.7rem; color: var(--ink-muted); border: 1px dashed var(--rule);">
+          <!-- Cloudflare Turnstile widget will go here -->
+          [ Cloudflare Turnstile — integracja na etapie dev ]
+        </div>
+        <button type="submit" class="form-submit">Wyślij zapytanie</button>
+        <p class="form-note">Odpowiadamy zazwyczaj w ciągu 24h</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Velluto<span>.</span></div>
+        <p class="footer-about">Ekskluzywny catering premium. Tworzymy kulinarne doświadczenia od 2012 roku.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Oferta</h4>
+        <ul>
+          <li><a href="#">Wesela</a></li>
+          <li><a href="#">Eventy firmowe</a></li>
+          <li><a href="#">Imprezy prywatne</a></li>
+          <li><a href="#">Catering indywidualny</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Firma</h4>
+        <ul>
+          <li><a href="#o-nas">O nas</a></li>
+          <li><a href="#realizacje">Realizacje</a></li>
+          <li><a href="#">Polityka prywatności</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontakt</h4>
+        <ul>
+          <!-- Placeholders: client to provide -->
+          <li>+48 500 000 000</li>
+          <li>kontakt@velluto.pl</li>
+          <li>ul. Przykładowa 12</li>
+          <li>00-001 Warszawa</li>
+          <li>NIP: <!-- client to provide --></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Velluto Catering. Wszelkie prawa zastrzeżone.</span>
+      <span>Projekt i realizacja: studio</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Scroll-triggered fade-in ── -->
+<script>
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  /* Stagger tiles */
+  document.querySelectorAll('.oferta-tile').forEach((el, i) => {
+    el.style.transitionDelay = (i * 100) + 'ms';
+  });
+})();
+</script>
+
+</body>
+</html>

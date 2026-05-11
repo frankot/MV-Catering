@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOTUM — Catering Premium · Koncept Light/Gold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   VOTUM — Premium Catering Concept (Light)
+   Light/Gold · Sans-serif uppercase · Shimmer
+   Same layout skeleton, inverted color story.
+   Images unfiltered — food looks appetizing.
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --bg-cream: #F9F6F0;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F3EFE5;
+  --gold: #B8942E;
+  --gold-bright: #D4B04A;
+  --gold-light: #E8D29A;
+  --gold-dim: #8A6D20;
+  --gold-subtle: rgba(184, 148, 46, 0.08);
+  --gold-border: rgba(184, 148, 46, 0.25);
+  --text-primary: #1A1812;
+  --text-secondary: #5C5850;
+  --text-muted: #8A8578;
+  --black-alpha-5: rgba(0,0,0,0.04);
+  --black-alpha-10: rgba(0,0,0,0.07);
+  --font-stack: 'Jost', -apple-system, sans-serif;
+  --section-pad: clamp(4rem, 10vw, 8rem);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-cream);
+  color: var(--text-primary);
+  font-family: var(--font-stack);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── Subtle gold geometric pattern ── */
+.pattern-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 2px, var(--gold) 2px, var(--gold) 2.5px),
+    repeating-linear-gradient(-45deg, transparent, transparent 2px, var(--gold) 2px, var(--gold) 2.5px);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 70%);
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.15; letter-spacing: 0.02em; }
+h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 500; }
+
+.section-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  margin-right: 0.75rem;
+  vertical-align: middle;
+  opacity: 0.5;
+}
+
+/* ── Shimmer animation ── */
+@keyframes shimmer {
+  0%, 100% { background-position: -200% center; }
+  50% { background-position: 200% center; }
+}
+
+.shimmer-text {
+  background: linear-gradient(105deg,
+    var(--gold-dim) 0%,
+    var(--gold-dim) 18%,
+    var(--gold) 35%,
+    var(--gold-bright) 50%,
+    var(--gold) 65%,
+    var(--gold-dim) 82%,
+    var(--gold-dim) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 8s ease-in-out infinite;
+}
+
+/* ── Reveal animations ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ── Navigation ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.5rem clamp(2rem, 5vw, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+nav.scrolled {
+  background: rgba(249, 246, 240, 0.94);
+  backdrop-filter: blur(16px);
+  padding: 1rem clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--gold-border);
+  box-shadow: 0 1px 20px rgba(0,0,0,0.04);
+}
+
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--text-primary); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.nav-cta:hover {
+  background: var(--gold);
+  color: var(--bg-surface);
+}
+
+/* ── Sections ── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: var(--section-pad) clamp(2rem, 5vw, 4rem);
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-cream);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  background: url('public/catering3.jpg') center/cover no-repeat;
+  filter: brightness(1.05) saturate(0.95);
+  opacity: 0.85;
+  z-index: 1;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(249, 246, 240, 0.3) 0%,
+    rgba(249, 246, 240, 0.5) 40%,
+    rgba(249, 246, 240, 0.88) 80%,
+    var(--bg-cream) 100%
+  );
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 700px;
+}
+
+.hero-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 0.95;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title .gold-word {
+  color: var(--gold);
+}
+
+.hero-desc {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(184, 148, 46, 0.2);
+}
+.hero-cta:hover {
+  background: var(--gold-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(184, 148, 46, 0.3);
+}
+.hero-cta .arrow {
+  transition: transform 0.3s ease;
+  font-size: 1.1rem;
+}
+.hero-cta:hover .arrow { transform: translateX(4px); }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.4;
+  animation: float 2s ease-in-out infinite;
+}
+.scroll-indicator span {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* ── OFFER ── */
+.offer {
+  background: var(--bg-surface);
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1px;
+  margin-top: 3rem;
+  background: var(--gold-border);
+}
+
+.offer-card {
+  position: relative;
+  background: var(--bg-surface);
+  padding: 3rem 2rem;
+  transition: background 0.3s ease;
+}
+.offer-card:hover {
+  background: var(--bg-elevated);
+}
+
+.offer-number {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  margin-bottom: 1.5rem;
+}
+
+.offer-card h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.offer-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.offer-card .offer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+.offer-card .offer-link:hover { gap: 0.75rem; }
+.offer-card .offer-link .arrow { font-size: 0.9rem; }
+
+/* ── ABOUT ── */
+.about {
+  background: var(--bg-cream);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.about-image {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: url('public/catering2.jpg') center/cover no-repeat;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+}
+.about-image::after {
+  content: '';
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--gold);
+  z-index: -1;
+  opacity: 0.5;
+}
+
+.about-content h2 {
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.about-content .gold-accent {
+  color: var(--gold);
+}
+
+.about-content p {
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--gold-border);
+}
+
+.about-stat h4 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.03em;
+}
+.about-stat p {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin: 0;
+  margin-top: 0.25rem;
+}
+
+/* ── GALLERY ── */
+.gallery {
+  background: var(--bg-surface);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 300px 300px;
+  gap: 2px;
+  margin-top: 3rem;
+  background: var(--gold-border);
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.gallery-item:nth-child(1) {
+  grid-row: span 2;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.4s ease;
+}
+.gallery-item:hover .gallery-img {
+  transform: scale(1.04);
+  filter: brightness(1.05);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(255,255,255,0.85) 0%, transparent 50%);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+.gallery-overlay span {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.gallery-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+.gallery-cta:hover { gap: 0.75rem; }
+
+/* Gallery images — local photos */
+.gi-1 { background: url('public/catering1.jpg') center/cover no-repeat; }
+.gi-2 { background: url('public/catering2.jpg') center/cover no-repeat; }
+.gi-3 { background: url('public/catering3.jpg') center/cover no-repeat; }
+.gi-4 { background: url('public/catering4.jpg') center/cover no-repeat; }
+.gi-5 { background: url('public/catering5.jpg') center/cover no-repeat; }
+
+/* ── CONTACT ── */
+.contact {
+  background: var(--bg-cream);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  margin-top: 3rem;
+}
+
+.contact-info h2 {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.contact-info > p {
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--gold-border);
+}
+.contact-detail:last-child { border: none; }
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-subtle);
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  color: var(--gold);
+}
+
+.contact-detail-label {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+.contact-detail-value {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+/* Contact form */
+.contact-form {
+  background: var(--bg-surface);
+  padding: 3rem;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.04);
+  border: 1px solid var(--gold-border);
+}
+
+.contact-form h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  color: var(--gold);
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.85rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--black-alpha-10);
+  color: var(--text-primary);
+  font-family: var(--font-stack);
+  font-size: 0.9rem;
+  font-weight: 300;
+  transition: border-color 0.3s ease;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-bottom-color: var(--gold);
+  outline: none;
+  box-shadow: 0 1px 0 var(--gold);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-group select {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.form-group select option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.form-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.form-checkbox label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  line-height: 1.5;
+}
+.form-checkbox a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.form-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding: 1rem 2.5rem;
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  font-family: var(--font-stack);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(184, 148, 46, 0.2);
+}
+.form-submit:hover {
+  background: var(--gold-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(184, 148, 46, 0.3);
+}
+
+/* ── FOOTER ── */
+footer {
+  position: relative;
+  z-index: 1;
+  padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+  background: var(--bg-surface);
+  border-top: 1px solid var(--gold-border);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.footer-brand p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.footer-col h5 {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 1.25rem;
+}
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.footer-col a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 300;
+  transition: color 0.3s ease;
+}
+.footer-col a:hover { color: var(--gold); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2rem;
+  border-top: 1px solid var(--gold-border);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .about-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 200px 200px;
+  }
+  .gallery-item:nth-child(1) {
+    grid-row: span 1;
+    grid-column: span 2;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .footer-brand {
+    grid-column: span 2;
+  }
+  .nav-links {
+    display: none;
+  }
+  .about-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 200px 150px 150px 150px 150px;
+  }
+  .gallery-item:nth-child(1) {
+    grid-column: span 1;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-brand {
+    grid-column: span 1;
+  }
+  .hero-cta,
+  .form-submit {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ── Mobile notice ── */
+.mobile-notice {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .site-content {
+    display: none !important;
+  }
+  .pattern-overlay {
+    display: none;
+  }
+  .mobile-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: var(--bg-cream);
+    padding: 2rem;
+    text-align: center;
+  }
+  .mobile-notice .icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--gold-dim);
+  }
+  .mobile-notice h2 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .mobile-notice p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 320px;
+    line-height: 1.7;
+  }
+  .mobile-notice .gold-line {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 1.5rem 0;
+    opacity: 0.4;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-notice">
+  <div class="icon">✦</div>
+  <h2>Widok desktop</h2>
+  <div class="gold-line"></div>
+  <p>Ta koncepcja jest zoptymalizowana pod ekrany komputerów.<br>Otwórz na laptopie lub komputerze stacjonarnym.</p>
+</div>
+
+<div class="site-content">
+
+<div class="pattern-overlay"></div>
+
+<!-- ═══════════════ NAVIGATION ═══════════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo shimmer-text">VOTUM</a>
+  <ul class="nav-links">
+    <li><a href="#offer">Oferta</a></li>
+    <li><a href="#about">O nas</a></li>
+    <li><a href="#gallery">Realizacje</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Zapytaj</a>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-img"></div>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow reveal">Catering Premium · od 2008</span>
+    <h1 class="hero-title reveal reveal-delay-1">
+      Smak, który<br>
+      <span class="gold-word">zostaje</span>
+    </h1>
+    <p class="hero-desc reveal reveal-delay-2">
+      Tworzymy kulinarne doświadczenia dla najbardziej wymagających.
+      Wesela, eventy firmowe, przyjęcia prywatne — każde z pełną
+      starannością i oddaniem detalom.
+    </p>
+    <a href="#contact" class="hero-cta reveal reveal-delay-3">
+      Zapytaj o catering
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Przewiń</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ OFFER ═══════════════ -->
+<section class="offer" id="offer">
+  <span class="section-label reveal">Oferta</span>
+  <h2 class="reveal reveal-delay-1">Co <span class="shimmer-text">tworzymy</span></h2>
+
+  <div class="offer-grid">
+    <div class="offer-card reveal reveal-delay-1">
+      <div class="offer-number">01</div>
+      <h3>Wesela</h3>
+      <p>Pełna oprawa kulinarna Twojego dnia. Od bankietu po tort — każdy detal dopracowany do perfekcji.</p>
+      <a href="#contact" class="offer-link">Dowiedz się więcej <span class="arrow">→</span></a>
+    </div>
+
+    <div class="offer-card reveal reveal-delay-2">
+      <div class="offer-number">02</div>
+      <h3>Eventy firmowe</h3>
+      <p>Bankiety, konferencje, szkolenia. Catering dopasowany do charakteru i skali wydarzenia.</p>
+      <a href="#contact" class="offer-link">Dowiedz się więcej <span class="arrow">→</span></a>
+    </div>
+
+    <div class="offer-card reveal reveal-delay-3">
+      <div class="offer-number">03</div>
+      <h3>Przyjęcia prywatne</h3>
+      <p>Urodziny, rocznice, rodzinne spotkania. Intymna atmosfera i wyjątkowe menu.</p>
+      <a href="#contact" class="offer-link">Dowiedz się więcej <span class="arrow">→</span></a>
+    </div>
+
+    <div class="offer-card reveal reveal-delay-1">
+      <div class="offer-number">04</div>
+      <h3>Catering indywidualny</h3>
+      <p>Codzienna dieta premium. Zdrowe, sezonowe składniki dostarczane prosto pod Twoje drzwi.</p>
+      <a href="#contact" class="offer-link">Dowiedz się więcej <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section class="about" id="about">
+  <div class="about-layout">
+    <div class="about-image reveal"></div>
+    <div class="about-content">
+      <span class="section-label reveal">O nas</span>
+      <h2 class="reveal reveal-delay-1">
+        Pasja zapisana<br>w <span class="gold-accent">smaku</span>
+      </h2>
+      <p class="reveal reveal-delay-1">
+        Od 2008 roku tworzymy kulinarne historie, które zostają w pamięci.
+        Wierzymy, że jedzenie to coś więcej niż posiłek — to doświadczenie,
+        które angażuje wszystkie zmysły. Każde danie, które opuszcza naszą
+        kuchnię, jest wynikiem starannej selekcji składników, precyzyjnej
+        techniki i pasji do gotowania.
+      </p>
+      <p class="reveal reveal-delay-2">
+        Współpracujemy z lokalnymi dostawcami, wybieramy sezonowe produkty
+        najwyższej jakości i komponujemy menu, które opowiada historię —
+        Twoją historię.
+      </p>
+
+      <div class="about-stats reveal reveal-delay-3">
+        <div class="about-stat">
+          <h4>16+</h4>
+          <p>Lat doświadczenia</p>
+        </div>
+        <div class="about-stat">
+          <h4>500+</h4>
+          <p>Zrealizowanych eventów</p>
+        </div>
+        <div class="about-stat">
+          <h4>100%</h4>
+          <p>Zadowolonych klientów</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ GALLERY ═══════════════ -->
+<section class="gallery" id="gallery">
+  <span class="section-label reveal">Realizacje</span>
+  <h2 class="reveal reveal-delay-1">Nasze <span class="shimmer-text">eventy</span></h2>
+
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <div class="gallery-img gi-1"></div>
+      <div class="gallery-overlay"><span>Wesele · Kraków 2025</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <div class="gallery-img gi-2"></div>
+      <div class="gallery-overlay"><span>Bankiet · Warszawa 2025</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <div class="gallery-img gi-3"></div>
+      <div class="gallery-overlay"><span>Przyjęcie · Wrocław 2024</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <div class="gallery-img gi-4"></div>
+      <div class="gallery-overlay"><span>Konferencja · Gdańsk 2024</span></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <div class="gallery-img gi-5"></div>
+      <div class="gallery-overlay"><span>Urodziny · Zakopane 2025</span></div>
+    </div>
+  </div>
+
+  <a href="#" class="gallery-cta reveal">
+    Zobacz wszystkie realizacje <span class="arrow">→</span>
+  </a>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section class="contact" id="contact">
+  <div class="contact-layout">
+    <div class="contact-info">
+      <span class="section-label reveal">Kontakt</span>
+      <h2 class="reveal reveal-delay-1">
+        Porozmawiajmy<br>o Twoim <span class="shimmer-text">wydarzeniu</span>
+      </h2>
+      <p class="reveal reveal-delay-1">
+        Opowiedz nam o swojej wizji. Przygotujemy indywidualną propozycję
+        dopasowaną do charakteru wydarzenia, liczby gości i Twoich oczekiwań.
+      </p>
+
+      <div class="contact-details reveal reveal-delay-2">
+        <div class="contact-detail">
+          <div class="contact-icon">✧</div>
+          <div>
+            <div class="contact-detail-label">Telefon</div>
+            <div class="contact-detail-value">+48 123 456 789</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">✧</div>
+          <div>
+            <div class="contact-detail-label">E-mail</div>
+            <div class="contact-detail-value">kontakt@votumcatering.pl</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">✧</div>
+          <div>
+            <div class="contact-detail-label">Adres</div>
+            <div class="contact-detail-value">ul. Smakowa 42, 30-001 Kraków</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-1">
+      <h3>Wyślij zapytanie</h3>
+
+      <div class="form-group">
+        <label for="name">Imię *</label>
+        <input type="text" id="name" placeholder="Twoje imię" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adres e-mail *</label>
+        <input type="email" id="email" placeholder="email@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Telefon *</label>
+        <input type="tel" id="phone" placeholder="+48 000 000 000" required>
+      </div>
+
+      <div class="form-group">
+        <label for="event-type">Typ wydarzenia</label>
+        <select id="event-type">
+          <option value="">Wybierz typ wydarzenia</option>
+          <option value="wedding">Wesele</option>
+          <option value="corporate">Event firmowy</option>
+          <option value="private">Przyjęcie prywatne</option>
+          <option value="other">Inne</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Wiadomość</label>
+        <textarea id="message" placeholder="Opowiedz nam o swoim wydarzeniu..."></textarea>
+      </div>
+
+      <div class="form-checkbox">
+        <input type="checkbox" id="rodo" required>
+        <label for="rodo">
+          Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zapytania.
+          <a href="#">Polityka prywatności</a>
+        </label>
+      </div>
+
+      <button type="submit" class="form-submit">
+        Wyślij zapytanie
+        <span class="arrow">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h4 class="shimmer-text">VOTUM</h4>
+      <p>Catering premium dla najbardziej wymagających. Tworzymy
+      kulinarne doświadczenia od 2008 roku.</p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Oferta</h5>
+      <ul>
+        <li><a href="#">Wesela</a></li>
+        <li><a href="#">Eventy firmowe</a></li>
+        <li><a href="#">Przyjęcia prywatne</a></li>
+        <li><a href="#">Catering indywidualny</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Firma</h5>
+      <ul>
+        <li><a href="#">O nas</a></li>
+        <li><a href="#">Realizacje</a></li>
+        <li><a href="#">Kontakt</a></li>
+        <li><a href="#">Polityka prywatności</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Kontakt</h5>
+      <ul>
+        <li><a href="tel:+48123456789">+48 123 456 789</a></li>
+        <li><a href="mailto:kontakt@votumcatering.pl">kontakt@votumcatering.pl</a></li>
+        <li><span>ul. Smakowa 42, Kraków</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 VOTUM Catering. Wszelkie prawa zastrzeżone.</span>
+    <span>NIP: 123-456-78-90</span>
+  </div>
+</footer>
+
+</div><!-- /site-content -->
+
+<script>
+/* ── Sticky nav ── */
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+/* ── Scroll reveal ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── Smooth scroll for anchor links ── */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+/* ── Form submit placeholder ── */
+document.querySelector('.form-submit').addEventListener('click', (e) => {
+  e.preventDefault();
+  const btn = e.target;
+  const orig = btn.innerHTML;
+  btn.innerHTML = '✓ Wysłano!';
+  btn.style.background = '#2d7a3a';
+  setTimeout(() => {
+    btn.innerHTML = orig;
+    btn.style.background = '';
+  }, 2500);
+});
+</script>
+
+</body>
+</html>

@@ -80,13 +80,14 @@
   /* Cover iPhone notch / dynamic island safe area */
   #navbar::before {
     content: '';
-    position: absolute;
-    top: calc(-1 * env(safe-area-inset-top, 0px));
+    position: fixed;
+    top: 0;
     left: 0;
     right: 0;
-    height: env(safe-area-inset-top, 0px);
+    height: env(safe-area-inset-top, 44px);
     background: var(--color-bg-deep);
     z-index: -1;
+    pointer-events: none;
   }
 </style>
 

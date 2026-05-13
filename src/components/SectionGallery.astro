@@ -1,0 +1,161 @@
+---
+interface GalleryItem {
+  src: string;
+  alt: string;
+  label: string;
+  revealClass: string;
+}
+
+const items: GalleryItem[] = [
+  {
+    src: '/catering1.jpg',
+    alt: 'Wesele Kraków 2025',
+    label: 'Wesele · Kraków 2025',
+    revealClass: 'reveal',
+  },
+  {
+    src: '/catering2.jpg',
+    alt: 'Bankiet Warszawa 2025',
+    label: 'Bankiet · Warszawa 2025',
+    revealClass: 'reveal reveal-delay-1',
+  },
+  {
+    src: '/catering3.jpg',
+    alt: 'Przyjęcie Wrocław 2024',
+    label: 'Przyjęcie · Wrocław 2024',
+    revealClass: 'reveal reveal-delay-1',
+  },
+  {
+    src: '/catering4.jpg',
+    alt: 'Konferencja Gdańsk 2024',
+    label: 'Konferencja · Gdańsk 2024',
+    revealClass: 'reveal reveal-delay-2',
+  },
+  {
+    src: '/catering5.jpg',
+    alt: 'Urodziny Zakopane 2025',
+    label: 'Urodziny · Zakopane 2025',
+    revealClass: 'reveal reveal-delay-2',
+  },
+];
+---
+
+<section
+  class="relative z-10 py-[clamp(4rem,10vw,8rem)] px-[clamp(2rem,5vw,4rem)]"
+  id="gallery"
+>
+  <span class="section-label reveal">Realizacje</span>
+  <h2 class="reveal reveal-delay-1 text-[clamp(1.8rem,3.5vw,2.8rem)] font-semibold tracking-[0.02em]">
+    Nasze <span class="shimmer-text">eventy</span>
+  </h2>
+
+  <div class="gallery-grid">
+    {
+      items.map((item) => (
+        <div class={`gallery-item ${item.revealClass}`}>
+          <img
+            src={item.src}
+            alt={item.alt}
+            class="gallery-img"
+            loading="lazy"
+          />
+          <div class="gallery-overlay">
+            <span>
+              {item.label}
+            </span>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <a
+    href="#"
+    class="reveal inline-flex items-center gap-2 mt-8 text-xs font-medium tracking-[0.2em] uppercase text-gold no-underline transition-[gap] duration-300 hover:gap-3"
+  >
+    Zobacz wszystkie realizacje <span class="text-[0.9rem]">→</span>
+  </a>
+</section>
+
+<style>
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 2px;
+    margin-top: 3rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gallery-item:nth-child(1) {
+    grid-row: span 2;
+  }
+
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.7) brightness(0.5);
+    transition: transform 0.6s ease, filter 0.6s ease;
+  }
+
+  .gallery-item:hover .gallery-img {
+    transform: scale(1.05);
+    filter: saturate(0.9) brightness(0.7);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(8, 8, 8, 0.85) 0%,
+      transparent 50%
+    );
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .gallery-item:hover .gallery-overlay {
+    opacity: 1;
+  }
+
+  .gallery-overlay span {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  @media (max-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 200px 200px 200px;
+    }
+
+    .gallery-item:nth-child(1) {
+      grid-row: span 1;
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: 200px 150px 150px 150px 150px;
+    }
+
+    .gallery-item:nth-child(1) {
+      grid-column: span 1;
+    }
+  }
+</style>

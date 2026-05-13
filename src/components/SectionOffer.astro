@@ -1,0 +1,70 @@
+---
+interface OfferCard {
+  number: string;
+  title: string;
+  description: string;
+}
+
+const cards: OfferCard[] = [
+  {
+    number: '01',
+    title: 'Wesela',
+    description:
+      'Pełna oprawa kulinarna Twojego dnia. Od bankietu po tort — każdy detal dopracowany do perfekcji.',
+  },
+  {
+    number: '02',
+    title: 'Eventy firmowe',
+    description:
+      'Bankiety, konferencje, szkolenia. Catering dopasowany do charakteru i skali wydarzenia.',
+  },
+  {
+    number: '03',
+    title: 'Przyjęcia prywatne',
+    description:
+      'Urodziny, rocznice, rodzinne spotkania. Intymna atmosfera i wyjątkowe menu.',
+  },
+  {
+    number: '04',
+    title: 'Catering indywidualny',
+    description:
+      'Codzienna dieta premium. Zdrowe, sezonowe składniki dostarczane prosto pod Twoje drzwi.',
+  },
+];
+
+const delays = ['reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3', 'reveal-delay-1'];
+---
+
+<section
+  class="relative z-10 py-[clamp(4rem,10vw,8rem)] px-[clamp(2rem,5vw,4rem)]"
+  id="offer"
+>
+  <span class="section-label reveal">Oferta</span>
+  <h2 class="reveal reveal-delay-1 text-[clamp(1.8rem,3.5vw,2.8rem)] font-semibold tracking-[0.02em]">
+    Co <span class="shimmer-text">tworzymy</span>
+  </h2>
+
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-0.5 mt-12">
+    {
+      cards.map((card, i) => (
+        <div class={`offer-card reveal ${delays[i]} relative bg-bg-surface p-12 pr-8 pb-12 pl-8 overflow-hidden transition-colors duration-300 hover:bg-bg-elevated`}>
+          <div class="text-[0.65rem] font-medium tracking-[0.3em] text-gold-dim mb-6">
+            {card.number}
+          </div>
+          <h3 class="text-lg font-medium tracking-[0.15em] uppercase mb-4 text-text-primary">
+            {card.title}
+          </h3>
+          <p class="text-[0.9rem] text-text-secondary font-light leading-relaxed">
+            {card.description}
+          </p>
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 mt-8 text-[0.7rem] font-medium tracking-[0.2em] uppercase text-gold no-underline transition-[gap] duration-300 hover:gap-3"
+          >
+            Dowiedz się więcej <span class="text-[0.9rem]">→</span>
+          </a>
+        </div>
+      ))
+    }
+  </div>
+</section>

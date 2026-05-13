@@ -1,0 +1,187 @@
+<section
+  class="relative z-10 py-[clamp(4rem,10vw,8rem)] px-[clamp(2rem,5vw,4rem)]"
+  id="contact"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-[clamp(3rem,6vw,6rem)]">
+    <!-- Info -->
+    <div>
+      <span class="section-label reveal">Kontakt</span>
+      <h2
+        class="reveal reveal-delay-1 text-[clamp(1.8rem,3.5vw,2.8rem)] font-semibold tracking-[0.05em] uppercase mb-4"
+      >
+        Porozmawiajmy<br />o Twoim <span class="shimmer-text">wydarzeniu</span>
+      </h2>
+      <p class="reveal reveal-delay-1 text-text-secondary font-light mb-10">
+        Opowiedz nam o swojej wizji. Przygotujemy indywidualną propozycję
+        dopasowaną do charakteru wydarzenia, liczby gości i Twoich oczekiwań.
+      </p>
+
+      <div class="reveal reveal-delay-2 flex flex-col gap-6">
+        <div class="flex items-center gap-4 pb-6 border-b border-white-alpha-10">
+          <div class="w-10 h-10 flex items-center justify-center border border-gold-border shrink-0 text-[0.9rem] text-gold">
+            ✧
+          </div>
+          <div>
+            <div class="text-[0.6rem] font-medium tracking-[0.25em] uppercase text-text-muted mb-0.5">
+              Telefon
+            </div>
+            <div class="text-[0.9rem] text-text-primary font-normal">+48 123 456 789</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 pb-6 border-b border-white-alpha-10">
+          <div class="w-10 h-10 flex items-center justify-center border border-gold-border shrink-0 text-[0.9rem] text-gold">
+            ✧
+          </div>
+          <div>
+            <div class="text-[0.6rem] font-medium tracking-[0.25em] uppercase text-text-muted mb-0.5">
+              E-mail
+            </div>
+            <div class="text-[0.9rem] text-text-primary font-normal">
+              kontakt@votumcatering.pl
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 flex items-center justify-center border border-gold-border shrink-0 text-[0.9rem] text-gold">
+            ✧
+          </div>
+          <div>
+            <div class="text-[0.6rem] font-medium tracking-[0.25em] uppercase text-text-muted mb-0.5">
+              Adres
+            </div>
+            <div class="text-[0.9rem] text-text-primary font-normal">
+              ul. Smakowa 42, 30-001 Kraków
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="reveal reveal-delay-1 bg-bg-surface p-12">
+      <h3
+        class="text-base font-medium tracking-[0.15em] uppercase text-gold mb-8"
+      >
+        Wyślij zapytanie
+      </h3>
+
+      <form id="contact-form">
+        <div class="mb-5">
+          <label
+            for="name"
+            class="block text-[0.65rem] font-medium tracking-[0.2em] uppercase text-text-muted mb-2"
+          >
+            Imię *
+          </label>
+          <input
+            type="text"
+            id="name"
+            placeholder="Twoje imię"
+            required
+            class="form-input"
+          />
+        </div>
+
+        <div class="mb-5">
+          <label
+            for="email"
+            class="block text-[0.65rem] font-medium tracking-[0.2em] uppercase text-text-muted mb-2"
+          >
+            Adres e-mail *
+          </label>
+          <input
+            type="email"
+            id="email"
+            placeholder="email@example.com"
+            required
+            class="form-input"
+          />
+        </div>
+
+        <div class="mb-5">
+          <label
+            for="phone"
+            class="block text-[0.65rem] font-medium tracking-[0.2em] uppercase text-text-muted mb-2"
+          >
+            Telefon *
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            placeholder="+48 000 000 000"
+            required
+            class="form-input"
+          />
+        </div>
+
+        <div class="mb-5">
+          <label
+            for="event-type"
+            class="block text-[0.65rem] font-medium tracking-[0.2em] uppercase text-text-muted mb-2"
+          >
+            Typ wydarzenia
+          </label>
+          <select id="event-type" class="form-input form-select">
+            <option value="">Wybierz typ wydarzenia</option>
+            <option value="wedding">Wesele</option>
+            <option value="corporate">Event firmowy</option>
+            <option value="private">Przyjęcie prywatne</option>
+            <option value="other">Inne</option>
+          </select>
+        </div>
+
+        <div class="mb-5">
+          <label
+            for="message"
+            class="block text-[0.65rem] font-medium tracking-[0.2em] uppercase text-text-muted mb-2"
+          >
+            Wiadomość
+          </label>
+          <textarea
+            id="message"
+            placeholder="Opowiedz nam o swoim wydarzeniu..."
+            class="form-input form-textarea"
+          ></textarea>
+        </div>
+
+        <div class="form-checkbox flex items-start gap-3 mt-6">
+          <input type="checkbox" id="rodo" required />
+          <label
+            for="rodo"
+            class="text-xs text-text-muted font-light leading-relaxed"
+          >
+            Wyrażam zgodę na przetwarzanie moich danych osobowych w celu
+            obsługi zapytania.
+            <a href="#" class="text-gold no-underline">Polityka prywatności</a>
+          </label>
+        </div>
+
+        <button
+          type="submit"
+          id="form-submit"
+          class="inline-flex items-center gap-3 mt-8 px-10 py-4 bg-gold text-bg-deep border-none font-sans text-xs font-semibold tracking-[0.25em] uppercase cursor-pointer transition-all duration-300 hover:bg-gold-bright hover:-translate-y-px"
+          style="box-shadow: 0 8px 30px rgba(196, 164, 74, 0.2)"
+        >
+          Wyślij zapytanie
+          <span class="text-lg">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById('form-submit')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const btn = e.target as HTMLButtonElement;
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✓ Wysłano!';
+    btn.style.background = '#2d5a27';
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.background = '';
+    }, 2500);
+  });
+</script>

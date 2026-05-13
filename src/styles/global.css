@@ -1,0 +1,341 @@
+@import 'tailwindcss';
+
+/* ═══════════════ DESIGN TOKENS ═══════════════ */
+@theme {
+  --color-bg-deep: #080808;
+  --color-bg-primary: #0E0E0E;
+  --color-bg-surface: #161616;
+  --color-bg-elevated: #1C1C1C;
+  --color-gold: #C4A44A;
+  --color-gold-bright: #D9C070;
+  --color-gold-light: #E8DAA8;
+  --color-gold-dim: #8B7330;
+  --color-gold-subtle: rgba(196, 164, 74, 0.12);
+  --color-gold-border: rgba(196, 164, 74, 0.25);
+  --color-text-primary: #EDE8DC;
+  --color-text-secondary: #B5AFA0;
+  --color-text-muted: #6E6860;
+  --color-white-alpha-5: rgba(255, 255, 255, 0.05);
+  --color-white-alpha-10: rgba(255, 255, 255, 0.08);
+  --color-nav-bg: rgba(8, 8, 8, 0.92);
+  --font-sans: 'Jost', -apple-system, sans-serif;
+}
+
+/* ═══════════════ BASE ═══════════════ */
+html {
+  scroll-behavior: smooth;
+  background: var(--color-bg-deep);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ═══════════════ NOISE / GRAIN OVERLAY ═══════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ═══════════════ GOLD GEOMETRIC PATTERN ═══════════════ */
+.pattern-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      var(--color-gold) 2px,
+      var(--color-gold) 2.5px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      var(--color-gold) 2px,
+      var(--color-gold) 2.5px
+    );
+  mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 40%,
+    black 30%,
+    transparent 70%
+  );
+}
+
+/* ═══════════════ SECTION LABEL ═══════════════ */
+.section-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--color-gold);
+  margin-right: 0.75rem;
+  vertical-align: middle;
+  opacity: 0.6;
+}
+
+/* ═══════════════ ANIMATIONS ═══════════════ */
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: -200% center;
+  }
+  50% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-8px);
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    105deg,
+    var(--color-gold-dim) 0%,
+    var(--color-gold-dim) 15%,
+    var(--color-gold-bright) 35%,
+    var(--color-gold-light) 50%,
+    var(--color-gold-bright) 65%,
+    var(--color-gold-dim) 85%,
+    var(--color-gold-dim) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 15s ease-in-out infinite;
+}
+
+/* ═══════════════ SCROLL REVEAL ═══════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+
+/* ═══════════════ HERO ═══════════════ */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0.4) 0%,
+      rgba(8, 8, 8, 0.2) 40%,
+      rgba(8, 8, 8, 0.75) 85%,
+      var(--color-bg-deep) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 8, 0.7) 0%,
+      transparent 40%,
+      transparent 60%,
+      rgba(8, 8, 8, 0.5) 100%
+    );
+  z-index: 2;
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  filter: saturate(0.85) brightness(0.55);
+  z-index: 1;
+}
+
+/* ═══════════════ SCROLL INDICATOR ═══════════════ */
+.scroll-indicator {
+  animation: float 2s ease-in-out infinite;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--color-gold), transparent);
+}
+
+/* ═══════════════ OFFER CARDS ═══════════════ */
+.offer-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.offer-card:hover::before {
+  opacity: 1;
+}
+
+/* ═══════════════ ABOUT IMAGE ═══════════════ */
+.about-image::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--color-gold-border);
+  z-index: -1;
+}
+
+.about-image img {
+  filter: saturate(0.7) brightness(0.9);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ═══════════════ GOLD DIVIDER ═══════════════ */
+.gold-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--color-gold);
+  opacity: 0.5;
+}
+
+/* ═══════════════ FORM ═══════════════ */
+.form-input {
+  width: 100%;
+  padding: 0.85rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-white-alpha-10);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  transition: border-color 0.3s ease;
+  outline: none;
+}
+
+.form-input:focus {
+  border-bottom-color: var(--color-gold);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-select {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.form-select option {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-checkbox input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-gold);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media (max-width: 768px) {
+  .nav-links-desktop {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .mobile-notice-hidden {
+    display: flex !important;
+  }
+
+  .site-content-wrapper {
+    display: none !important;
+  }
+
+  body::before {
+    opacity: 0;
+  }
+
+  .pattern-overlay {
+    display: none;
+  }
+}
+
+.mobile-notice {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--color-bg-deep);
+  padding: 2rem;
+  text-align: center;
+}

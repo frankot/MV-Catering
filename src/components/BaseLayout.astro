@@ -23,24 +23,8 @@ const { title, description } = Astro.props;
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
-    <!-- Mobile notice -->
-    <div class="mobile-notice">
-      <div class="text-4xl opacity-60 mb-6">✦</div>
-      <h2 class="text-2xl font-medium tracking-[0.25em] uppercase text-gold mb-4">
-        Widok desktop
-      </h2>
-      <div class="gold-divider mx-auto mb-6"></div>
-      <p class="text-[0.9rem] text-text-muted font-light max-w-80 leading-relaxed">
-        Ta koncepcja jest zoptymalizowana pod ekrany komputerów.<br />
-        Otwórz na laptopie lub komputerze stacjonarnym.
-      </p>
-    </div>
-
-    <!-- Site content -->
-    <div class="site-content-wrapper">
-      <div class="pattern-overlay"></div>
-      <slot />
-    </div>
+    <div class="pattern-overlay"></div>
+    <slot />
   </body>
 </html>
 <script is:inline>
@@ -61,8 +45,10 @@ const { title, description } = Astro.props;
   /* ── Smooth scroll for anchor links ── */
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
       e.preventDefault();
-      const target = document.querySelector(link.getAttribute('href'));
+      const target = document.querySelector(href);
       if (target) target.scrollIntoView({ behavior: 'smooth' });
     });
   });

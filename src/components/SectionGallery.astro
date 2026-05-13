@@ -1,6 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+import img1 from '../assets/catering1.jpg';
+import img2 from '../assets/catering2.jpg';
+import img3 from '../assets/catering3.jpg';
+import img4 from '../assets/catering4.jpg';
+import img5 from '../assets/catering5.jpg';
+
 interface GalleryItem {
-  src: string;
+  src: ImageMetadata;
   alt: string;
   label: string;
   revealClass: string;
@@ -8,31 +17,31 @@ interface GalleryItem {
 
 const items: GalleryItem[] = [
   {
-    src: '/catering1.jpg',
+    src: img1,
     alt: 'Wesele Warszawa 2025',
     label: 'Wesele · Warszawa 2025',
     revealClass: 'reveal',
   },
   {
-    src: '/catering2.jpg',
+    src: img2,
     alt: 'Konferencja Warszawa 2025',
     label: 'Konferencja · Warszawa 2025',
     revealClass: 'reveal reveal-delay-1',
   },
   {
-    src: '/catering3.jpg',
+    src: img3,
     alt: 'Bankiet Mazowsze 2024',
     label: 'Bankiet · Mazowsze 2024',
     revealClass: 'reveal reveal-delay-1',
   },
   {
-    src: '/catering4.jpg',
+    src: img4,
     alt: 'Impreza plenerowa 2024',
     label: 'Plener · Warszawa 2024',
     revealClass: 'reveal reveal-delay-2',
   },
   {
-    src: '/catering5.jpg',
+    src: img5,
     alt: 'Przyjęcie okolicznościowe 2025',
     label: 'Przyjęcie · Warszawa 2025',
     revealClass: 'reveal reveal-delay-2',
@@ -53,10 +62,11 @@ const items: GalleryItem[] = [
     {
       items.map((item) => (
         <div class={`gallery-item ${item.revealClass}`}>
-          <img
+          <Image
             src={item.src}
             alt={item.alt}
             class="gallery-img"
+            layout="none"
             loading="lazy"
           />
           <div class="gallery-overlay">

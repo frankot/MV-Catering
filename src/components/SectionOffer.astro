@@ -8,27 +8,27 @@ interface OfferCard {
 const cards: OfferCard[] = [
   {
     number: '01',
-    title: 'Wesela',
+    title: 'Catering okolicznościowy',
     description:
-      'Pełna oprawa kulinarna Twojego dnia. Od bankietu po tort — każdy detal dopracowany do perfekcji.',
+      'Chrzciny, komunie, wesela, urodziny — oraz ekskluzywne przyjęcia zamknięte VIP. Elegancka oprawa i pełna dyskrecja.',
   },
   {
     number: '02',
-    title: 'Eventy firmowe',
+    title: 'Firmy i instytucje',
     description:
-      'Bankiety, konferencje, szkolenia. Catering dopasowany do charakteru i skali wydarzenia.',
+      'Lunche biznesowe, konferencje, bankiety, wigilie i integracje. Regularne dostawy do szkół, przedszkoli, urzędów i instytucji państwowych.',
   },
   {
     number: '03',
-    title: 'Przyjęcia prywatne',
+    title: 'Imprezy masowe i plenerowe',
     description:
-      'Urodziny, rocznice, rodzinne spotkania. Intymna atmosfera i wyjątkowe menu.',
+      'Koncerty, festyny, wydarzenia sportowe, pikniki rodzinne, targi. Skalujemy zespół i zaplecze do potrzeb wydarzenia.',
   },
   {
     number: '04',
-    title: 'Catering indywidualny',
+    title: 'Bar & mobilny bar',
     description:
-      'Codzienna dieta premium. Zdrowe, sezonowe składniki dostarczane prosto pod Twoje drzwi.',
+      'Profesjonalna obsługa barmańska, open bary, koktajle premium na eventach. Jako osobna usługa lub dodatek do cateringu.',
   },
 ];
 
@@ -47,19 +47,19 @@ const delays = ['reveal-delay-1', 'reveal-delay-2', 'reveal-delay-3', 'reveal-de
   <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-0.5 mt-12">
     {
       cards.map((card, i) => (
-        <div class={`offer-card reveal ${delays[i]} relative bg-bg-surface p-12 pr-8 pb-12 pl-8 overflow-hidden transition-colors duration-300 hover:bg-bg-elevated`}>
+        <div class={`offer-card reveal ${delays[i]} relative flex flex-col bg-bg-surface p-12 pr-8 pb-12 pl-8 overflow-hidden transition-colors duration-300 hover:bg-bg-elevated`}>
           <div class="text-[0.65rem] font-medium tracking-[0.3em] text-gold-dim mb-6">
             {card.number}
           </div>
           <h3 class="text-lg font-medium tracking-[0.15em] uppercase mb-4 text-text-primary">
             {card.title}
           </h3>
-          <p class="text-[0.9rem] text-text-secondary font-light leading-relaxed">
+          <p class="text-[0.9rem] text-text-secondary font-light leading-relaxed h-[4.5rem]">
             {card.description}
           </p>
           <a
             href="#contact"
-            class="inline-flex items-center gap-2 mt-8 text-[0.7rem] font-medium tracking-[0.2em] uppercase text-gold no-underline transition-[gap] duration-300 hover:gap-3"
+            class="inline-flex items-center gap-2 mt-auto pt-4 text-[0.7rem] font-medium tracking-[0.2em] uppercase text-gold no-underline transition-[gap] duration-300 hover:gap-3"
           >
             Dowiedz się więcej <span class="text-[0.9rem]">→</span>
           </a>
